@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: mart_sales_orders
+    description: "Витрина заказов (для BI и аналитики)"
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: order_date
+        tests: [not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: total_amount
+        tests: [not_null]
+
+  - name: mart_sales_revenue_daily
+    description: "Выручка по дням"
+    columns:
+      - name: date_id
+        tests: [unique, not_null]
+      - name: revenue
+        tests: [not_null]

@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: raw_sales
+    description: "Сырые данные продаж из OLTP/1С"
+    database: "{{ env_var('DWH_DB', 'dwh') }}"
+    schema: raw
+    tables:
+      - name: orders
+        description: "Заказы"
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: order_id
+            tests: [unique, not_null]
+          - name: customer_id
+            tests: [not_null]
+          - name: order_date
+            tests: [not_null]
+      - name: order_items
+        description: "Позиции заказов"
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+        columns:
+          - name: order_item_id
+            tests: [unique, not_null]
+          - name: order_id
+            tests: [not_null]
+          - name: product_id
+            tests: [not_null]
+      - name: customers
+        description: "Клиенты"
+        columns:
+          - name: customer_id
+            tests: [unique, not_null]
+      - name: products
+        description: "Товары (стройматериалы)"
+        columns:
+          - name: product_id
+            tests: [unique, not_null]
+          - name: unit_id
+            tests: [not_null]
+      - name: categories
+        description: "Категории товаров"
+      - name: units
+        description: "Единицы измерения (шт, м², м³, т, паллета)"
