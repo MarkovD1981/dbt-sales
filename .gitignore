@@ -20,3 +20,10 @@ dbt/package-lock.yml
 .vscode/
 *.swp
 .DS_Store
+
+# dbt user config
+dbt/.user.yml
+
+# Editor artifacts
+*.save
+nano.*
