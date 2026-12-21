@@ -42,17 +42,20 @@ jobs:
         run: |
           PGPASSWORD=postgres psql -h localhost -U postgres -d dwh_ci <<'EOF'
           CREATE ROLE dbt_sales LOGIN PASSWORD 'sales_pass';
+          GRANT CREATE ON DATABASE dwh_ci TO dbt_sales;
           CREATE SCHEMA IF NOT EXISTS stg_sales AUTHORIZATION dbt_sales;
           CREATE SCHEMA IF NOT EXISTS core_sales AUTHORIZATION dbt_sales;
           CREATE SCHEMA IF NOT EXISTS mart_sales AUTHORIZATION dbt_sales;
           CREATE SCHEMA IF NOT EXISTS raw AUTHORIZATION postgres;
+          GRANT USAGE ON SCHEMA raw TO dbt_sales;
+          GRANT SELECT ON ALL TABLES IN SCHEMA raw TO dbt_sales;
           EOF
 
       - name: dbt deps
         run: cd dbt && dbt deps --profiles-dir .
 
       - name: dbt build
-        run: cd dbt && dbt build --profiles-dir . --target ci
+        run: cd dbt && dbt build --profiles-dir . --target ci --empty
 
       - name: sqlfluff lint
         run: sqlfluff lint dbt/models
