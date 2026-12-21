@@ -43,7 +43,6 @@ jobs:
           PGPASSWORD=postgres psql -h localhost -U postgres -d dwh_ci <<'EOF'
           CREATE ROLE dbt_sales LOGIN PASSWORD 'sales_pass';
           GRANT CREATE ON DATABASE dwh_ci TO dbt_sales;
-          GRANT CREATE ON DATABASE dwh_ci TO dbt_sales;
           CREATE SCHEMA IF NOT EXISTS stg_sales AUTHORIZATION dbt_sales;
           CREATE SCHEMA IF NOT EXISTS core_sales AUTHORIZATION dbt_sales;
           CREATE SCHEMA IF NOT EXISTS mart_sales AUTHORIZATION dbt_sales;
