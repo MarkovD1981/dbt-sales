@@ -10,7 +10,7 @@ select
     sum(o.total_amount)       as revenue,
     avg(o.total_amount)       as avg_order_value
 from {{ ref('fact_orders') }} o
-left join {{ ref('dim_dates') }} d on o.order_date::date = d.date_id
+left join {{ ref('dbt_shared', 'dim_dates') }} d on o.order_date::date = d.date_id
 where o.status not in ('cancelled', 'returned')
 group by 1,2,3,4
 

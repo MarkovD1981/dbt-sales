@@ -1,23 +1,6 @@
 version: 2
 
 models:
-  - name: dim_customers
-    description: "Клиенты (B2B + розница)"
-    columns:
-      - name: customer_id
-        tests: [unique, not_null]
-
-  - name: dim_products
-    description: "Товары с категориями и единицами измерения"
-    columns:
-      - name: product_id
-        tests: [unique, not_null]
-
-  - name: dim_dates
-    description: "Календарь"
-    columns:
-      - name: date_id
-        tests: [unique, not_null]
 
   - name: fact_orders
     description: "Заказы (агрегированные по позициям)"
@@ -28,7 +11,7 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('dim_customers')
+              to: ref('dbt_shared', 'dim_customers')
               field: customer_id
 
   - name: fact_order_items
@@ -40,11 +23,11 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('fact_orders')
-              field: order_id
+              to: ref('dbt_shared', 'dim_customers')
+              field: customer_id
       - name: product_id
         tests:
           - not_null
           - relationships:
-              to: ref('dim_products')
+              to: ref('dbt_shared', 'dim_products')
               field: product_id

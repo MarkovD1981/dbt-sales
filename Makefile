@@ -1,6 +1,6 @@
 .PHONY: help install deps run test build lint sqlfluff ruff clean
 
-DBT = dbt
+DBT = $(PWD)/.venv/bin/dbt
 TARGET ?= dev
 -include .env
 export

@@ -17,5 +17,5 @@ select
     o.total_quantity,
     o.currency
 from {{ ref('fact_orders') }} o
-left join {{ ref('dim_customers') }} c on o.customer_id = c.customer_id
-left join {{ ref('dim_dates') }} d on o.order_date::date = d.date_id
+left join {{ ref('dbt_shared', 'dim_customers') }} c on o.customer_id = c.customer_id
+left join {{ ref('dbt_shared', 'dim_dates') }} d on o.order_date::date = d.date_id
