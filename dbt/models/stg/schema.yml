@@ -3,6 +3,9 @@ version: 2
 models:
   - name: stg_orders
     description: "Очищенные заказы"
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "order_date <= now()"
     columns:
       - name: order_id
         tests: [unique, not_null]
@@ -17,6 +20,9 @@ models:
 
   - name: stg_order_items
     description: "Очищенные позиции заказов"
+    tests:
+      - dbt_utils.expression_is_true:
+          expression: "amount = price * quantity"
     columns:
       - name: order_item_id
         tests: [unique, not_null]
@@ -26,7 +32,8 @@ models:
         tests: [not_null]
       - name: quantity
         tests: [not_null]
-
+      - name: amount
+        tests: [not_null]
   - name: stg_customers
     description: "Очищенные клиенты"
     columns:

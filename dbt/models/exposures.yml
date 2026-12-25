@@ -1,0 +1,25 @@
+version: 2
+
+exposures:
+  - name: sales_dashboard
+    type: dashboard
+    maturity: high
+    description: "Дашборд продаж (Metabase/Superset)"
+    depends_on:
+      - ref('mart_sales_orders')
+      - ref('mart_sales_revenue_daily')
+    owner:
+      name: "Sales Team"
+      email: "sales@example.com"
+    url: "http://localhost:3000/dashboard/sales"
+
+  - name: revenue_report
+    type: dashboard
+    maturity: medium
+    description: "Отчёт по выручке (Power BI)"
+    depends_on:
+      - ref('mart_sales_revenue_daily')
+    owner:
+      name: "Finance Team"
+      email: "finance@example.com"
+    url: "http://localhost:3000/dashboard/revenue"

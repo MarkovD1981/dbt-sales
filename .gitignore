@@ -27,3 +27,4 @@ dbt/.user.yml
 # Editor artifacts
 *.save
 nano.*
+logs/
