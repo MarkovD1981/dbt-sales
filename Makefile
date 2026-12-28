@@ -51,3 +51,8 @@ docs:
 
 docs-serve:
 	cd dbt && $(DBT) docs serve --profiles-dir . --target $(TARGET) --port 8082
+
+
+vault-run:
+	@DBT_SALES_PASSWORD=$$(docker compose -f ../infra/docker-compose.dev.yaml exec -T -e VAULT_ADDR=http://127.0.0.1:8200 -e VAULT_TOKEN=root vault vault kv get -field=password secret/dwh/dbt-sales) \
+		cd dbt && $(DBT) run --profiles-dir . --target $(TARGET)
